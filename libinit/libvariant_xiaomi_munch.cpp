@@ -40,7 +40,7 @@ static const variant_info munch_info = {
     .device = "munch",
     .marketname = "Redmi K40S",
     .model = "22021211RC",
-    .build_fingerprint = "Redmi/munch/munch:13/RKQ1.211001.001/V816.0.9.0.ULMMIXM:user/release-keys",
+    .build_fingerprint = "Redmi/munch/munch:14/UKQ1.231207.002/V816.0.15.0.ULMCNXM:user/release-keys",
 
     .nfc = true,
 };
