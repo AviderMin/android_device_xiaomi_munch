@@ -9,6 +9,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # AviumUI
+AVIUM_MAINTAINER := AviderMin
+AVIUM_IS_OFFICIAL := false
 AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 870
 AVIUM_SETTINGS_DEVICE_CODENAME := munch
 
@@ -18,6 +20,7 @@ $(call inherit-product, vendor/avium/config/common_full_phone.mk)
 $(call inherit-product, device/xiaomi/munch/device.mk)
 
 PRODUCT_NAME := avium_munch
+PRODUCT_SYSTEM_NAME := munch
 PRODUCT_DEVICE := munch
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
@@ -27,4 +30,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="munch-user 14 UKQ1.231207.002 V816.0.15.0.ULMCNXM release-keys" \
-    BuildFingerprint=Redmi/munch/munch:14/UKQ1.231207.002/V816.0.15.0.ULMCNXM:user/release-keys
+    BuildFingerprint=Redmi/munch/munch:14/UKQ1.231207.002/V816.0.15.0.ULMCNXM:user/release-keys \
+    DeviceProduct=munch \
+    SystemName=munch
