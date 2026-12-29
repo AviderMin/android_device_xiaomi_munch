@@ -8,7 +8,7 @@ Stock source: munch_images_OS1.0.15.0.ULMCNXM_14.0.zip.
 DAX version: DAX3_3.6.0.12_r1. See the Dolby section of proprietary-files.txt for the pinned files.
 The vendor init script creates /data/vendor/dolby. The stock VINTF fragment declares IDms/default.
 The audio HAL loads 32-bit libhwdap via audio_effects.xml.
-This integration covers audio effects only. Do not enable the legacy DS2 path.
+DMS handles audio effects. Do not enable the legacy DS2 path.
 
 After flashing, check the service, then play media while switching profiles in Settings or the QS tile.
 Verify speaker, wired/USB and Bluetooth playback, reboot persistence and absence of new SELinux denials.
@@ -19,3 +19,23 @@ adb shell lshal | grep vendor.dolby.hardware.dms
 adb shell dumpsys media.audio_flinger | grep -iE '9d4921da|dolby|dap'
 adb shell pm path org.lunaris.dolby
 ```
+
+## Dolby Vision playback
+
+Retain this model's stock vendor/etc/dolby_vision.cfg. The ten HEVC Codec2
+files come from marble OS3.0.5.0.VMRCNXM. For a fresh munch extraction,
+overlay only those ten raw paths from marble on a staging copy of the
+munch dump before extraction. Keep the original munch C2 manifest.
+The cross-device service on munch is experimental. The display override
+requires an internal HDR10 panel and a registered Dolby Vision decoder.
+
+After reboot check the service, component store and display capabilities.
+
+    adb shell getprop init.svc.dolbycodec2
+    adb shell lshal | grep IComponentStore/dolby
+    adb shell dumpsys display | grep -i hdr
+    adb logcat -d -s DolbyVision
+
+Play known Profile 5 and Profile 8 HEVC clips. Check the active decoder
+in dumpsys media.codec, colors, highlights and HDR10/SDR fallback.
+A reported HDR type alone cannot verify dynamic metadata processing.

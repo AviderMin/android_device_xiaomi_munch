@@ -44,3 +44,9 @@ $(call inherit-product, vendor/xiaomi/munch/munch-vendor.mk)
 
 # Dolby Atmos
 PRODUCT_PACKAGES += XiaomiDolby
+
+# Dolby Vision
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml
+
+PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor

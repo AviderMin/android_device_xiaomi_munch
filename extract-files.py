@@ -18,6 +18,22 @@ from extract_utils.fixups_lib import (
 )
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
+        .regex_replace(r' *<instance>dolby</instance>\n', '')
+        .regex_replace(
+            r'(<instance>default</instance>)',
+            r'\1\n            <instance>dolby</instance>',
+        ),
+    # Keep DAX audio and the Android 13 Dolby Vision media ABI separate.
+    (
+        'vendor/lib/c2.dolby.egl.so',
+        'vendor/lib/c2.dolby.hevc.dec.so',
+        'vendor/lib/c2.dolby.hevc.sec.dec.so',
+        'vendor/lib/c2.dolby.hevc.enc.so',
+        'vendor/lib/libdolbyvision.so',
+    ): blob_fixup().replace_needed(
+        'libstagefright_foundation.so', 'libstagefright_foundation-v33.so'
+    ),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
