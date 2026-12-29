@@ -49,17 +49,15 @@ fun ProfileCarousel(
     val profileValues = stringArrayResource(R.array.dolby_profile_values)
     val haptic = rememberHapticFeedback()
     val scope = rememberCoroutineScope()
-    
+
     val profileIcons = mapOf(
         0 to Icons.Default.AutoAwesome,
         1 to Icons.Default.Movie,
         2 to Icons.Default.MusicNote,
-        3 to Icons.Default.SportsEsports,
-        4 to Icons.Default.Work,
-        5 to Icons.Default.Coffee,
-        6 to Icons.Default.Favorite
+        3 to Icons.Default.Tune,
+        8 to Icons.Default.Mic
     )
-    
+
     val profileGradients = listOf(
         listOf(Color(0xFF667eea), Color(0xFF764ba2)),
         listOf(Color(0xFFf093fb), Color(0xFFf5576c)),
@@ -69,27 +67,27 @@ fun ProfileCarousel(
         listOf(Color(0xFFff9a56), Color(0xFFff6a88)),
         listOf(Color(0xFFa18cd1), Color(0xFFfbc2eb))
     )
-    
+
     val initialPage = profileValues.indexOfFirst { it.toInt() == currentProfile }.coerceAtLeast(0)
     val pagerState = rememberPagerState(
         initialPage = initialPage,
         pageCount = { profiles.size }
     )
-    
+
     var lastPage by remember { mutableIntStateOf(initialPage) }
-    
+
     LaunchedEffect(pagerState.currentPage) {
         if (pagerState.currentPage != lastPage) {
             haptic.performHaptic(HapticFeedbackHelper.HapticIntensity.DOUBLE_CLICK)
             lastPage = pagerState.currentPage
-            
+
             if (pagerState.currentPage != initialPage) {
                 val selectedValue = profileValues[pagerState.currentPage].toInt()
                 onProfileChange(selectedValue)
             }
         }
     }
-    
+
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
@@ -107,7 +105,7 @@ fun ProfileCarousel(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 12.dp)
             )
-            
+
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier
@@ -118,11 +116,11 @@ fun ProfileCarousel(
             ) { page ->
                 val profileValue = profileValues[page].toInt()
                 val pageOffset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
-                
+
                 ProfileCard(
                     profile = profiles[page],
                     icon = profileIcons[profileValue] ?: Icons.Default.Tune,
-                    gradient = profileGradients.getOrElse(profileValue) { profileGradients[0] },
+                    gradient = profileGradients.getOrElse(page) { profileGradients[0] },
                     isSelected = page == pagerState.currentPage,
                     pageOffset = pageOffset,
                     onClick = {
@@ -133,9 +131,9 @@ fun ProfileCarousel(
                     }
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(12.dp))
-            
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -145,7 +143,7 @@ fun ProfileCarousel(
             ) {
                 repeat(profiles.size) { index ->
                     val isSelected = pagerState.currentPage == index
-                    
+
                     Box(
                         modifier = Modifier
                             .padding(3.dp)
@@ -182,13 +180,13 @@ private fun ProfileCard(
         stop = 1f,
         fraction = 1f - pageOffset.absoluteValue.coerceIn(0f, 1f)
     )
-    
+
     val alpha = lerp(
         start = 0.5f,
         stop = 1f,
         fraction = 1f - pageOffset.absoluteValue.coerceIn(0f, 1f)
     )
-    
+
     Card(
         onClick = onClick,
         modifier = Modifier
@@ -227,7 +225,7 @@ private fun ProfileCard(
                     ),
                     label = "icon_scale"
                 )
-                
+
                 Surface(
                     modifier = Modifier
                         .size(56.dp)
@@ -244,9 +242,9 @@ private fun ProfileCard(
                         )
                     }
                 }
-                
+
                 Spacer(modifier = Modifier.height(10.dp))
-                
+
                 Text(
                     text = profile,
                     style = MaterialTheme.typography.titleMedium,
@@ -254,9 +252,9 @@ private fun ProfileCard(
                     color = Color.White,
                     textAlign = TextAlign.Center
                 )
-                
+
                 Spacer(modifier = Modifier.height(4.dp))
-                
+
                 if (isSelected) {
                     Surface(
                         modifier = Modifier.height(2.dp).width(24.dp),
@@ -265,7 +263,7 @@ private fun ProfileCard(
                     ) {}
                 }
             }
-            
+
             if (isSelected) {
                 Surface(
                     modifier = Modifier

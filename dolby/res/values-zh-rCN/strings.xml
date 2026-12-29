@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dolby_title">杜比全景声</string>
+    <string name="dolby_enable">使用杜比全景声</string>
+    <string name="dolby_profile_title">选择音效模式</string>
+    <string name="dolby_profile_dynamic">动态</string>
+    <string name="dolby_profile_video">电影</string>
+    <string name="dolby_profile_music">音乐</string>
+    <string name="dolby_profile_custom">自定义</string>
+    <string name="dolby_profile_voice">人声</string>
+    <string name="dolby_on">开启</string>
+    <string name="dolby_off">关闭</string>
+    <string name="dolby_on_with_profile">已开启（%1$s）</string>
+    <string name="dolby_preset">图形均衡器</string>
+    <string name="dolby_category_settings">音效调节</string>
+    <string name="dolby_category_adv_settings">高级设置</string>
+    <string name="dolby_volume_leveler">音量均衡</string>
+    <string name="dolby_dialogue_enhancer">人声增强</string>
+    <string name="dolby_hp_virtualizer">耳机环绕声</string>
+    <string name="dolby_spk_virtualizer">扬声器环绕声</string>
+</resources>

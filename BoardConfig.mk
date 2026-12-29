@@ -245,3 +245,6 @@ TARGET_OTA_ASSERT_DEVICE := munch,munch_global,munch_in
 
 # Inherit from the proprietary version
 include vendor/xiaomi/munch/BoardConfigVendor.mk
+
+# Dolby DMS is declared by the stock vendor manifest fragment.
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/dolby/framework_matrix.xml

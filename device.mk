@@ -41,3 +41,6 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/xiaomi/munch/munch-vendor.mk)
+
+# Dolby Atmos
+PRODUCT_PACKAGES += XiaomiDolby
