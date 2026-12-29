@@ -84,6 +84,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 namespace_imports = [
+    'hardware/qcom-caf/common/libqti-perfd-client',
     'hardware/qcom-caf/sm8250',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
@@ -91,7 +92,6 @@ namespace_imports = [
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
-    'hardware/qcom-caf/common/libqti-perfd-client',
 ]
 
 module = ExtractUtilsModule(
@@ -102,9 +102,7 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
 )
 
-module.add_proprietary_file('proprietary-files-phone.txt').add_copy_files_guard(
-    'TARGET_IS_TABLET', 'true', invert=True
-)
+module.add_proprietary_file('proprietary-files-phone.txt')
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
