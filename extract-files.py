@@ -59,6 +59,10 @@ blob_fixups: blob_fixups_user_type = {
             b'/vendor/lib/liba2dpoffload.so',
             b'liba2dpoffload_munch.so\x00\x00\x00\x00\x00\x00',
         )
+        .binary_regex_replace(
+            rb'/vendor/lib/libssrec\.so',
+            b'libssrec_munch.so'.ljust(len(b'/vendor/lib/libssrec.so'), b'\x00'),
+        )
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     'vendor/lib64/camera/components/com.mi.node.watermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),

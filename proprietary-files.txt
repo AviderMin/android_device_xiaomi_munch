@@ -21,7 +21,12 @@ vendor/lib/libadiertac.so
 vendor/lib/libadm.so
 vendor/lib/libaudcal.so
 vendor/lib/libqtigef.so
-vendor/lib/libssrec.so
+
+# Audio SSREC - OS1.0.15.0.ULMCNXM
+vendor/lib/hw/audio.primary.kona.so:vendor/lib/hw/audio.primary.munch.so;FIX_SONAME|499566aefd6d1b7269ee05364f41a423ba95907a|721d1963b6ce2171654c773280a70eda2e8ce57c
+vendor/lib/libdrc.so|b066f176f119847059c5aa148f73e1b042fbeab3
+vendor/lib/libssrec.so:vendor/lib/libssrec_munch.so;FIX_SONAME|76d2b8ceea6e0caced6e3914bf728513178b1f48|32686de010d96393cc48f66a76d777381e5a1dc2
+vendor/lib/libsurround_3mic_proc.so|e8e086123e0c1dc17f008f97edb3611cd4c702e1
 
 # Audio FX modules
 vendor/lib/soundfx/libasphere.so
@@ -855,7 +860,6 @@ vendor/lib/rfsa/adsp/misound_res_headphone.bin
 vendor/lib/rfsa/adsp/misound_res_spk.bin
 
 # Audio
-vendor/lib/hw/audio.primary.kona.so:vendor/lib/hw/audio.primary.munch.so;FIX_SONAME
 vendor/lib/vndk/libxlog.so
 vendor/lib/liba2dpoffload.so:vendor/lib/liba2dpoffload_munch.so;FIX_SONAME
 vendor/lib/libaudio_log_utils.so
