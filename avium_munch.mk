@@ -11,7 +11,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # AviumUI
 AVIUM_MAINTAINER := AviderMin
 AVIUM_IS_OFFICIAL := false
-AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 870
+AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon® 870 5G
 AVIUM_SETTINGS_DEVICE_CODENAME := munch
 
 $(call inherit-product, vendor/avium/config/common_full_phone.mk)
