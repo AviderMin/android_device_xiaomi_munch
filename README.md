@@ -22,3 +22,20 @@ lineage-24.0 platform files. Keep the pinned sources listed in the extraction
 lists when refreshing blobs.
 
 Initial port. Build and device validation are pending.
+
+## Bluetooth release signing
+
+Map both development certificate paths to the same release key when running
+`sign_target_files_apks`. Place these mappings after the default `-d` mapping.
+Use the existing Bluetooth APK signing identity for upgrades.
+
+```sh
+-k "build/make/target/product/security/bluetooth=$KEYS/com.android.bluetooth" \
+-k "packages/modules/Bluetooth/android/app/certs/com.android.bluetooth=$KEYS/com.android.bluetooth"
+```
+
+The platform policy uses the first path and the APK inside the Bluetooth APEX
+uses the second. A mismatch prevents UID 1002 from entering the bluetooth
+SELinux domain. From the Android source root with the build JDK on PATH,
+run `device/xiaomi/munch/check-bluetooth-signing.py /path/to/signed-target_files.zip`
+before generating an OTA.
