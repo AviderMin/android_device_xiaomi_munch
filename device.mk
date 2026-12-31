@@ -45,6 +45,10 @@ $(call inherit-product, vendor/xiaomi/munch/munch-vendor.mk)
 # Dolby Atmos
 PRODUCT_PACKAGES += XiaomiDolby
 
+# Stock K40S panel brightness and SDR-to-HDR mapping (OS1.0.15.0.ULMCNXM)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display_id_4630946736638489729.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630946736638489729.xml
+
 # Dolby Vision
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redmi K40S OS1.0.15.0.ULMCNXM panel calibration. -->
+<displayConfiguration>
+  <screenBrightnessMap>
+    <point>
+      <value>0.00097704</value>
+      <nits>2.0</nits>
+    </point>
+    <point>
+      <value>0.49975574</value>
+      <nits>500.0</nits>
+    </point>
+    <point>
+      <value>1.0</value>
+      <nits>900.0</nits>
+    </point>
+  </screenBrightnessMap>
+  <highBrightnessMode enabled="true">
+    <transitionPoint>0.49975574</transitionPoint>
+    <minimumLux>6001</minimumLux>
+    <timing>
+      <timeWindowSecs>0</timeWindowSecs>
+      <timeMaxSecs>0</timeMaxSecs>
+      <timeMinSecs>0</timeMinSecs>
+    </timing>
+    <allowInLowPowerMode>true</allowInLowPowerMode>
+    <minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>
+    <sdrHdrRatioMap>
+      <point>
+        <sdrNits>2.0</sdrNits>
+        <hdrRatio>2.25</hdrRatio>
+      </point>
+      <point>
+        <sdrNits>900.0</sdrNits>
+        <hdrRatio>2.25</hdrRatio>
+      </point>
+    </sdrHdrRatioMap>
+  </highBrightnessMode>
+</displayConfiguration>
