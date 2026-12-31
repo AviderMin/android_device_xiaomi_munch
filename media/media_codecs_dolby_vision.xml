@@ -2,7 +2,8 @@
 <!-- HEVC limits from marble OS3.0.5.0.VMRCNXM, media_codecs_ukee_vendor.xml. -->
 <Included>
     <Decoders>
-        <MediaCodec name="c2.dolby.decoder.hevc" type="video/dolby-vision">
+        <!-- Keep the non-secure entry behind the QTI alias. Secure playback stays separate. -->
+        <MediaCodec name="c2.dolby.decoder.hevc" rank="300" type="video/dolby-vision">
             <Limit name="size" min="128x128" max="4096x2304" />
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />

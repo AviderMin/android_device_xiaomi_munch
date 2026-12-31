@@ -99,20 +99,40 @@
             <Limit name="performance-point-4096x2304" value="30" />
             <Limit name="performance-point-3840x2160" value="60" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.hevc.decoder" type="video/hevc" >
-            <Limit name="size" min="128x128" max="4096x2304" />
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" min="64" max="2073600" />
-            <Limit name="bitrate" range="1-120000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Feature name="adaptive-playback" />
-            <Feature name="can-swap-width-height" value="1" />
-            <Limit name="concurrent-instances" max="16" />
-            <Limit name="performance-point-4096x2304" value="30" />
-            <Limit name="performance-point-3840x2160" value="60" />
-            <Limit name="performance-point-1920x1080" value="240" />
-            <Limit name="performance-point-1280x720" value="480" />
+        <!-- Use the HEVC base layer for non-secure Profile 8 HDR playback.
+             List both types so the Dolby alias also exposes video/dolby-vision. -->
+        <MediaCodec name="c2.qti.hevc.decoder" rank="1">
+            <Alias name="c2.dolby.decoder.hevc" />
+            <Type name="video/hevc">
+                <Limit name="size" min="128x128" max="4096x2304" />
+                <Limit name="alignment" value="2x2" />
+                <Limit name="block-size" value="16x16" />
+                <Limit name="blocks-per-second" min="64" max="2073600" />
+                <Limit name="bitrate" range="1-120000000" />
+                <Limit name="frame-rate" range="1-480" />
+                <Feature name="adaptive-playback" />
+                <Feature name="can-swap-width-height" value="1" />
+                <Limit name="concurrent-instances" max="16" />
+                <Limit name="performance-point-4096x2304" value="30" />
+                <Limit name="performance-point-3840x2160" value="60" />
+                <Limit name="performance-point-1920x1080" value="240" />
+                <Limit name="performance-point-1280x720" value="480" />
+            </Type>
+            <Type name="video/dolby-vision">
+                <Limit name="size" min="128x128" max="4096x2304" />
+                <Limit name="alignment" value="2x2" />
+                <Limit name="block-size" value="16x16" />
+                <Limit name="block-count" range="64-34816" />
+                <Limit name="blocks-per-second" min="64" max="1105920" />
+                <Limit name="bitrate" range="1-100000000" />
+                <Limit name="frame-rate" range="1-240" />
+                <Feature name="adaptive-playback" />
+                <Limit name="concurrent-instances" max="16" />
+                <Limit name="performance-point-1280x720" value="240" />
+                <Limit name="performance-point-1920x1080" value="120" />
+                <Limit name="performance-point-3840x2160" value="30" />
+                <Limit name="performance-point-4096x2304" value="30" />
+            </Type>
         </MediaCodec>
         <MediaCodec name="c2.qti.hevc.decoder.secure" type="video/hevc" >
             <Limit name="size" min="128x128" max="4096x2304" />
