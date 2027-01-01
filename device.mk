@@ -42,6 +42,9 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 # Inherit from vendor blobs
 $(call inherit-product, vendor/xiaomi/munch/munch-vendor.mk)
 
+# Shared v33 AHandler ABI for 64-bit Atmos DMS and 32-bit Dolby Vision.
+PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor
+
 # Dolby Atmos
 PRODUCT_PACKAGES += XiaomiDolby
 
@@ -52,5 +55,3 @@ PRODUCT_COPY_FILES += \
 # Dolby Vision
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml
-
-PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor

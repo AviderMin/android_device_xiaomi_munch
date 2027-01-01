@@ -33,7 +33,15 @@ blob_fixups: blob_fixups_user_type = {
             r'(<instance>default</instance>)',
             r'\1\n            <instance>dolby</instance>',
         ),
-    # Keep DAX audio and the Android 13 Dolby Vision media ABI separate.
+    # The stock DMS EventHandler requires the v33 AHandler layout.
+    'vendor/lib64/libdlbdsservice.so': blob_fixup()
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
+    # Resolve GEF callbacks against the loaded stock HAL, not the Kona fallback.
+    'vendor/lib/libqtigef.so': blob_fixup()
+        .binary_regex_replace(
+            rb'/vendor/lib/hw/audio\.primary\.%s\.so',
+            b'audio.primary.munch.so'.ljust(len(b'/vendor/lib/hw/audio.primary.%s.so'), b'\x00'),
+        ),
     (
         'vendor/lib/c2.dolby.egl.so',
         'vendor/lib/c2.dolby.hevc.dec.so',

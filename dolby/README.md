@@ -10,6 +10,12 @@ The vendor init script creates /data/vendor/dolby. The stock VINTF fragment decl
 The audio HAL loads 32-bit libhwdap via audio_effects.xml.
 DMS handles audio effects. Do not enable the legacy DS2 path.
 
+The device extraction rules redirect libdlbdsservice.so to the v33
+Stagefright foundation library. A mismatched AHandler layout can keep
+the DMS event thread busy even during silence. The 32-bit libqtigef.so
+must resolve audio.primary.munch.so so DAP callbacks reach the active HAL.
+Keep both patched blobs and the generated Vendor Android.bp together.
+
 After flashing, check the service, then play media while switching profiles in Settings or the QS tile.
 Verify speaker, wired/USB and Bluetooth playback, reboot persistence and absence of new SELinux denials.
 
@@ -18,6 +24,15 @@ adb shell getprop init.svc.dms-hal-2-0
 adb shell lshal | grep vendor.dolby.hardware.dms
 adb shell dumpsys media.audio_flinger | grep -iE '9d4921da|dolby|dap'
 adb shell pm path org.lunaris.dolby
+```
+
+With root, verify that DMS maps /vendor/lib64/libstagefright_foundation-v33.so
+and check that no thread sustains one CPU core at idle or after a profile switch.
+Disable any temporary Dolby test module before this ROM check.
+
+```sh
+adb shell 'su -c "grep stagefright_foundation /proc/$(pidof vendor.dolby.hardware.dms@2.0-service)/maps"'
+adb shell 'top -H -b -d 2 -n 6 -p $(pidof vendor.dolby.hardware.dms@2.0-service)'
 ```
 
 ## Dolby Vision playback
