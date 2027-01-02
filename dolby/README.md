@@ -40,7 +40,19 @@ adb shell 'top -H -b -d 2 -n 6 -p $(pidof vendor.dolby.hardware.dms@2.0-service)
 The Kona OMX list exposes the stock munch AC-3, E-AC-3 and E-AC-3 JOC
 decoders. The 32-bit vendor plugin is loaded through libstagefrighthw.so.
 Keep the SoftOMX mapper shim and v33 foundation dependency together.
-AC-4 and TrueHD are not advertised.
+TrueHD is not advertised.
+
+AC-4 uses a separate 32-bit software plugin, OMX.kona.ac4.decoder. It
+accepts 48 kHz stereo channel-coded audio and returns interleaved PCM16.
+It does not provide Dolby Atmos object rendering. The stock AC-4 component
+requires a private ACodec initialization table that AOSP does not supply.
+Keep its library out of the vendor plugin directory.
+
+After boot, select audio/ac4 with two channels using MediaCodecList. Verify
+the canonical component name and decode ExoPlayer's sample_ac4.mp4 through
+EOS. Before container trimming, expect 19 frames of 1920 stereo samples,
+145920 bytes total, with nonzero audio near the end. Repeat after a seek.
+See media/ac4/NOTICE and upstream/LICENSE for redistribution requirements.
 
 After boot, verify `adb shell getprop vendor.media.omx` returns 1 and
 `adb shell lshal | grep android.hardware.media.omx` lists both IOmx and

@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package {
+    default_applicable_licenses: ["kona_ac4_license"],
+}
+
+license {
+    name: "kona_ac4_license",
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+        "SPDX-license-identifier-GPL-3.0-or-later",
+    ],
+    license_text: [
+        "upstream/LICENSE",
+        "upstream/NOTICE",
+        "NOTICE",
+    ],
+}
+
+rust_library_rlib {
+    name: "libbaka_ac4_core_kona",
+    crate_name: "baka_ac4_core",
+    crate_root: "upstream/src/lib.rs",
+    lints: "vendor",
+    clippy_lints: "vendor",
+    edition: "2024",
+    vendor: true,
+    compile_multilib: "32",
+    rustlibs: [
+        "librustfft",
+        "libthiserror",
+    ],
+}
+
+rust_ffi_static {
+    name: "libkona_ac4",
+    crate_name: "kona_ac4",
+    crate_root: "lib.rs",
+    edition: "2024",
+    vendor: true,
+    compile_multilib: "32",
+    rustlibs: ["libbaka_ac4_core_kona"],
+}
+
+cc_library_shared {
+    name: "libkona_ac4_plugin",
+    stem: "libstagefright_softomx_plugin",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "Ac4.cpp",
+        "Simple.cpp",
+        "Soft.cpp",
+    ],
+    // Keep current SoftOMX symbols local. DDP uses a different vendor ABI.
+    cflags: [
+        "-fvisibility=hidden",
+        "-Wno-unused-parameter",
+        "-Wno-documentation",
+    ],
+    include_dirs: [
+        "frameworks/av/media/libstagefright/omx",
+        "frameworks/av/media/libstagefright/omx/include",
+    ],
+    header_libs: ["media_plugin_headers"],
+    static_libs: ["libkona_ac4"],
+    shared_libs: [
+        "liblog",
+        "libspeexresampler",
+        "libstagefright_foundation",
+        "libutils",
+    ],
+}

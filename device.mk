@@ -49,6 +49,8 @@ PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor
 PRODUCT_PACKAGES += XiaomiDolby
 
 # OMX reads the Kona variant independently of Codec2.
+PRODUCT_PACKAGES += libkona_ac4_plugin
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media/media_codecs_kona.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_kona.xml
 

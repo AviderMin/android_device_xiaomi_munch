@@ -16,5 +16,10 @@
             <Limit name="sample-rate" ranges="48000" />
             <Limit name="bitrate" range="32000-6144000" />
         </MediaCodec>
+        <MediaCodec name="OMX.kona.ac4.decoder" type="audio/ac4">
+            <Attribute name="software-codec" />
+            <Limit name="channel" ranges="2" />
+            <Limit name="sample-rate" ranges="48000" />
+        </MediaCodec>
     </Decoders>
 </MediaCodecs>
