@@ -60,4 +60,5 @@ PRODUCT_COPY_FILES += \
 
 # Dolby Vision
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/dolby_vision.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/dolby_vision.cfg \
     $(LOCAL_PATH)/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml

@@ -61,12 +61,30 @@ blob_fixups: blob_fixups_user_type = {
     # Dolby Vision uses the 32-bit v33 media ABI.
     (
         'vendor/lib/c2.dolby.egl.so',
-        'vendor/lib/c2.dolby.hevc.dec.so',
-        'vendor/lib/c2.dolby.hevc.sec.dec.so',
         'vendor/lib/c2.dolby.hevc.enc.so',
     ): blob_fixup().replace_needed(
         'libstagefright_foundation.so', 'libstagefright_foundation-v33.so'
     ),
+    # Report BT.2020 / ST2084 PQ limited-range color aspects matching the PQ dolby_vision.cfg.
+    (
+        'vendor/lib/c2.dolby.hevc.dec.so',
+        'vendor/lib/c2.dolby.hevc.sec.dec.so',
+    ): blob_fixup()
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
+        .binary_regex_replace(
+            b'\x0b\xf0\xea\xea\x03\x21\x14\x22\x10\x90\x01\x61\x01\x46\x01\xf9\x02\xaa\x01\x22\x0a\x60\xd4\xe9',
+            b'\x0b\xf0\xea\xea\x06\x21\x14\x22\x10\x90\x01\x61\x01\x46\x01\xf9\x02\xaa\x05\x22\x0a\x60\xd4\xe9',
+        )
+        .binary_regex_replace(
+            b'\x02\x00\x00\x00\x01\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x18\x00\x00\x00\x09\x18\x00\xd2\x02\x00\x00\x00\x01\x00\x00\x00',
+            b'\x02\x00\x00\x00\x06\x00\x00\x00\x06\x00\x00\x00\x05\x00\x00\x00\x18\x00\x00\x00\x09\x18\x00\xd2\x02\x00\x00\x00\x06\x00\x00\x00',
+        ),
+    # Refresh the GPU target on active video frames when rotated 10-bit video falls back to GPU.
+    'vendor/lib64/libsdmextension.so': blob_fixup()
+        .binary_regex_replace(
+            b'\x20\x00\x80\x52\x69\x01\x08\x37\x48\xfb\x07\x36\x09\x00\x00\x14',
+            b'\x20\x00\x80\x52\x69\x01\x08\x37\x48\xfb\x17\x36\x09\x00\x00\x14',
+        ),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()

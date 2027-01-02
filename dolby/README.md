@@ -63,21 +63,27 @@ alone cannot verify audio track decoding or object rendering.
 
 ## Dolby Vision playback
 
-Retain this model's stock vendor/etc/dolby_vision.cfg. The ten HEVC Codec2
-files come from marble OS3.0.5.0.VMRCNXM. For a fresh munch extraction,
-overlay only those ten raw paths from marble on a staging copy of the
-munch dump before extraction. Keep the original munch C2 manifest.
-The cross-device service on munch is experimental. The display override
-requires an internal HDR10 panel and a non-alias Dolby decoder advertising
-Profiles 5 and 8. Keep the QTI component on video/hevc. Its former Dolby
-alias shadowed the actual decoder and exposed HEVC profile numbers.
+The device tree ships a tuned `configs/dolby_vision.cfg` targeting the K40S
+900-nit OLED calibration with 10-bit ST2084 PQ BT.2020 output in `P010_UBWC`
+via Adreno `GL_EXT_YUV_target`. The ten HEVC Codec2 files come from marble
+OS3.0.5.0.VMRCNXM. For a fresh munch extraction, overlay only those ten raw
+paths from marble on a staging copy of the munch dump before extraction.
+Keep the original munch C2 manifest. The display override requires an
+internal HDR10 panel and a non-alias Dolby decoder advertising Profiles 5
+and 8. Keep the QTI component on video/hevc. Its former Dolby alias shadowed
+the actual decoder and exposed HEVC profile numbers.
 
 The 32-bit Dolby library uses libmunch_dv_alloc for its legacy GraphicBuffer
-allocation. Keep the extraction fixup, library and pinned blob in sync.
-The Dolby OpenGL processing path can report BT.709 output on Profile 8.4.
-Verify rendered luminance on the panel separately from decoder selection.
-Route HEVC base layers without RPU metadata to video/hevc. Sending those
-frames as Dolby Vision can restart the proprietary decoder service.
+allocation. Extraction also patches `c2.dolby.hevc.dec.so` and
+`c2.dolby.hevc.sec.dec.so` to report `BT2020_ITU_PQ` color aspects matching
+the PQ config, and patches `libsdmextension.so` (`NeedsFrameBufferRefresh`)
+alongside `vendor.display.enable_hdr10_gpu_target=1` so rotated 10-bit video
+layers fall back cleanly to a 10-bit `RGBA_1010102_UBWC` (`BT2020_PQ`) GPU
+target without freezing while UI overlays stay on hardware SDE. Keep the
+extraction fixups, `libmunch_dv_alloc`, `configs/dolby_vision.cfg`, and
+pinned blobs in sync. Route HEVC base layers without RPU metadata to
+video/hevc. Sending those frames as Dolby Vision can restart the proprietary
+decoder service.
 
 After reboot check the service, component store and display capabilities.
 
