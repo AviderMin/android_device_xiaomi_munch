@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.hardware.display.DisplayManager
+import android.media.MediaCodecInfo.CodecProfileLevel
 import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.os.UserHandle
@@ -33,8 +34,13 @@ class DolbyVisionReceiver : BroadcastReceiver() {
 
                 val mime = MediaFormat.MIMETYPE_VIDEO_DOLBY_VISION
                 val available = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any {
-                    !it.isEncoder && it.name == "c2.dolby.decoder.hevc" &&
-                        mime in it.supportedTypes && it.getCapabilitiesForType(mime).videoCapabilities != null
+                    if (it.isEncoder || it.isAlias || it.canonicalName != "c2.dolby.decoder.hevc" ||
+                        mime !in it.supportedTypes) return@any false
+                    val caps = it.getCapabilitiesForType(mime)
+                    val profiles = caps.profileLevels.map { level -> level.profile }
+                    caps.videoCapabilities != null &&
+                        CodecProfileLevel.DolbyVisionProfileDvheStn in profiles &&
+                        CodecProfileLevel.DolbyVisionProfileDvheSt in profiles
                 }
                 if (!available) {
                     Log.w(TAG, "Dolby HEVC decoder unavailable, keeping the panel HDR list")

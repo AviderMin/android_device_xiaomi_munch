@@ -35,6 +35,20 @@ adb shell 'su -c "grep stagefright_foundation /proc/$(pidof vendor.dolby.hardwar
 adb shell 'top -H -b -d 2 -n 6 -p $(pidof vendor.dolby.hardware.dms@2.0-service)'
 ```
 
+## Dolby Digital audio tracks
+
+The Kona OMX list exposes the stock munch AC-3, E-AC-3 and E-AC-3 JOC
+decoders. The 32-bit vendor plugin is loaded through libstagefrighthw.so.
+Keep the SoftOMX mapper shim and v33 foundation dependency together.
+AC-4 and TrueHD are not advertised.
+
+After boot, verify `adb shell getprop vendor.media.omx` returns 1 and
+`adb shell lshal | grep android.hardware.media.omx` lists both IOmx and
+IOmxStore. Check the three audio MIME types with MediaCodecList, then
+decode real samples to PCM. Test JOC explicitly as well as the default
+extractor path, which may report the track as audio/eac3. DAP registration
+alone cannot verify audio track decoding or object rendering.
+
 ## Dolby Vision playback
 
 Retain this model's stock vendor/etc/dolby_vision.cfg. The ten HEVC Codec2
@@ -42,7 +56,16 @@ files come from marble OS3.0.5.0.VMRCNXM. For a fresh munch extraction,
 overlay only those ten raw paths from marble on a staging copy of the
 munch dump before extraction. Keep the original munch C2 manifest.
 The cross-device service on munch is experimental. The display override
-requires an internal HDR10 panel and a registered Dolby Vision decoder.
+requires an internal HDR10 panel and a non-alias Dolby decoder advertising
+Profiles 5 and 8. Keep the QTI component on video/hevc. Its former Dolby
+alias shadowed the actual decoder and exposed HEVC profile numbers.
+
+The 32-bit Dolby library uses libmunch_dv_alloc for its legacy GraphicBuffer
+allocation. Keep the extraction fixup, library and pinned blob in sync.
+The Dolby OpenGL processing path can report BT.709 output on Profile 8.4.
+Verify rendered luminance on the panel separately from decoder selection.
+Route HEVC base layers without RPU metadata to video/hevc. Sending those
+frames as Dolby Vision can restart the proprietary decoder service.
 
 After reboot check the service, component store and display capabilities.
 
@@ -52,5 +75,6 @@ After reboot check the service, component store and display capabilities.
     adb logcat -d -s DolbyVision
 
 Play known Profile 5 and Profile 8 HEVC clips. Check the active decoder
-in dumpsys media.codec, colors, highlights and HDR10/SDR fallback.
+with MediaCodec.getCanonicalName() and CCodec logs, then inspect colors,
+highlights and HDR10/SDR fallback.
 A reported HDR type alone cannot verify dynamic metadata processing.

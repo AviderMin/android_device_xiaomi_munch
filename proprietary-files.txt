@@ -47,6 +47,12 @@ vendor/lib64/libdlbdsservice.so|0acc9484d9fea20fa4717bfdfc8fd774ad2e7259|03e42b9
 vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so|b639857cb1b0a156e5018d5036826ea160cb2eb7
 vendor/lib64/vendor.dolby.hardware.dms@2.0.so|2020b5fd9abac65520224069bbe75d5e76d3f158
 
+# Dolby Digital and Dolby Digital Plus - OS1.0.15.0.ULMCNXM
+vendor/lib/libdeccfg.so|534f6e22e5c2d9201f5a45647ad2dd2b0c0c39e7
+vendor/lib/libstagefright_soft_ddpdec.so|55ec7cb92c9016c0c9601d6110192898576ef3d8|d966ed646827bf40b930abf0e2f506ea304d1d1d
+vendor/lib/libstagefright_softomx.so;MODULE_SUFFIX=_munch|f8edc9d0865675f2ab18c7f45e2512ef2b787621|4752adb3908a23b4f226d997e9a935450c9b8f24
+vendor/lib/libstagefrightdolby.so;SYMLINK=vendor/lib/libstagefrighthw.so|cc78b1ecc291a2ff69ba05d00652b500229c0c11|fc98ef83e3abc77b32a03ef8b201ba549c654d31
+
 # Dolby Vision - panel calibration from munch OS1.0.15.0.ULMCNXM
 vendor/etc/dolby_vision.cfg|d5fc56a142491d0e3a76c484e4d271df5c139846
 
@@ -60,7 +66,7 @@ vendor/lib/c2.dolby.hevc.enc.so|7e2d292742a08e9d703d02ea1a6619b3c228eae7|0e15681
 vendor/lib/c2.dolby.hevc.sec.dec.so|8977974ee470a4618e3868d63caef18477af9f49|f8eb49e787d905b71d0cb991c5e2900e6306e8f4
 vendor/lib/c2.dolby.store.so|a262a67d5264731651f98a2353f95361684d8995
 vendor/lib/libdolbyottcameracontrol.so|58e7d3a3f97d4478e75cc0c81e24538935707c92
-vendor/lib/libdolbyvision.so|2fc08650a56c0eb6309eb36fe449a3c4fac03bf9|7982c68f700243636aa13b9622aa7aa2bbf678fb
+vendor/lib/libdolbyvision.so|2fc08650a56c0eb6309eb36fe449a3c4fac03bf9|825755b771ae429485ff0c3bcddfe044d55431b1
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti

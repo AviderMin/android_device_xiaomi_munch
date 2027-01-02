@@ -21,3 +21,11 @@ prebuilt_etc {
     src: "video_system_specs.json",
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libmunch_dv_alloc",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["DolbyBufferAlloc.cpp"],
+    shared_libs: ["libui", "libutils"],
+}

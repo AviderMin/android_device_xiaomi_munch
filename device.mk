@@ -42,11 +42,15 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 # Inherit from vendor blobs
 $(call inherit-product, vendor/xiaomi/munch/munch-vendor.mk)
 
-# Shared v33 AHandler ABI for 64-bit Atmos DMS and 32-bit Dolby Vision.
+# Shared v33 AHandler ABI for DMS, SoftOMX and Dolby Vision.
 PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor
 
 # Dolby Atmos
 PRODUCT_PACKAGES += XiaomiDolby
+
+# OMX reads the Kona variant independently of Codec2.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/media/media_codecs_kona.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_kona.xml
 
 # Stock K40S panel brightness and SDR-to-HDR mapping (OS1.0.15.0.ULMCNXM)
 PRODUCT_COPY_FILES += \

@@ -33,6 +33,22 @@ blob_fixups: blob_fixups_user_type = {
             r'(<instance>default</instance>)',
             r'\1\n            <instance>dolby</instance>',
         ),
+    # The 32-bit Dolby decoder allocates an Android 13 GraphicBuffer by its old size.
+    'vendor/lib/libdolbyvision.so': blob_fixup()
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
+        .binary_regex_replace(rb'_Znwj\x00', b'dvnew\x00')
+        .add_needed('libmunch_dv_alloc.so'),
+    # Stock SoftOMX uses the old mapper signatures and v33 AHandler layout.
+    'vendor/lib/libstagefright_softomx.so': blob_fixup()
+        .patchelf_version('0_17_2')
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
+        .add_needed('libui_shim.so'),
+    (
+        'vendor/lib/libstagefrightdolby.so',
+        'vendor/lib/libstagefright_soft_ddpdec.so',
+    ): blob_fixup().patchelf_version('0_17_2').replace_needed(
+        'libstagefright_foundation.so', 'libstagefright_foundation-v33.so'
+    ),
     # The stock DMS EventHandler requires the v33 AHandler layout.
     'vendor/lib64/libdlbdsservice.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
@@ -42,12 +58,12 @@ blob_fixups: blob_fixups_user_type = {
             rb'/vendor/lib/hw/audio\.primary\.%s\.so',
             b'audio.primary.munch.so'.ljust(len(b'/vendor/lib/hw/audio.primary.%s.so'), b'\x00'),
         ),
+    # Dolby Vision uses the 32-bit v33 media ABI.
     (
         'vendor/lib/c2.dolby.egl.so',
         'vendor/lib/c2.dolby.hevc.dec.so',
         'vendor/lib/c2.dolby.hevc.sec.dec.so',
         'vendor/lib/c2.dolby.hevc.enc.so',
-        'vendor/lib/libdolbyvision.so',
     ): blob_fixup().replace_needed(
         'libstagefright_foundation.so', 'libstagefright_foundation-v33.so'
     ),
@@ -112,6 +128,7 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'libstagefright_softomx': lambda lib, partition, *args: f'{lib}_munch' if partition == 'vendor' else None,
     'libaudiofoundation': lambda lib, partition: 'libaudiofoundation_system' if partition == 'system_ext' else None,
     (
         'com.qualcomm.qti.dpm.api@1.0',
@@ -122,6 +139,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 namespace_imports = [
+    'device/xiaomi/munch',
     'hardware/qcom-caf/common/libqti-perfd-client',
     'hardware/qcom-caf/sm8250',
     'hardware/qcom-caf/wlan',
